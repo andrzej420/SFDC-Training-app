@@ -1,0 +1,41 @@
+<template>
+    <template for:each={tragetedMuscles} for:item="tragetedMuscle">
+        <lightning-button key={tragetedMuscle} variant="brand" label={tragetedMuscle} title="Show program form"
+            onclick={handleShowProgram}></lightning-button>
+    </template>
+
+    <lightning-button label="Hide program form" title="Hide program form" onclick={handleHide}></lightning-button>
+
+    <div class="slds-grid slds-gutters">
+        <div class="slds-col">
+            <lightning-input type="text" label="Enter some text"></lightning-input>
+        </div>
+        <div class="slds-col slds-align-bottom">
+            <lightning-button label="Search" onclick={handleSearch}></lightning-button>
+        </div>
+    </div>
+
+    <div class="form-container">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading program form..." size="medium"></lightning-spinner>
+        </template>
+        <template lwc:if={showProgramForm}>
+            <template lwc:if={exercises}>
+                <template for:each={exercises} for:item="exercise">
+                    <div key={exercise.Id}>
+                        <c-program-form training-id={recordId} exercise={exercise}
+                            hide-fields={selectedProgramHideFields}></c-program-form>
+                    </div>
+                </template>
+            </template>
+            <template lwc:if={searchExercises}>
+                <template for:each={searchExercises} for:item="searchExercise">
+                    <div key={searchExercise.Id}>
+                        <c-program-form training-id={recordId} exercise={searchExercise}
+                            hide-fields={selectedProgramHideFields} program={selectedProgramName}></c-program-form>
+                    </div>
+                </template>
+            </template>
+        </template>
+    </div>
+</template>

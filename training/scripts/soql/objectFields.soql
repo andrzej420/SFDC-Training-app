@@ -1,0 +1,27 @@
+
+SELECT DeveloperName, DataType, Label, IsNillable, IsCalculated
+FROM FieldDefinition
+WHERE EntityDefinition.QualifiedApiName = 'Lift__c'
+and 
+
+
+
+SELECT DeveloperName, DataType, Label, IsNillable, IsCalculated
+FROM FieldDefinition
+WHERE EntityDefinition.QualifiedApiName = 'Lift__c'
+AND DeveloperName = 'Targeted_muscle__c'
+
+
+
+SELECT  Id, Name, Targeted_muscle__c from Lift__c
+
+
+
+
+SELECT Label 
+FROM PicklistValueInfo 
+WHERE EntityParticle.EntityDefinition.QualifiedApiName = 'Lift__c' 
+AND EntityParticle.DeveloperName = 'Targeted muscle' 
+
+
+$ sfdx force:data:soql:query -q "SELECT  Id, Name, Targeted_muscle__c from Lift__c" --json

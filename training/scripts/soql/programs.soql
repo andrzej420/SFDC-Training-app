@@ -1,0 +1,3 @@
+SELECT Label,Value 
+FROM PicklistValueInfo 
+WHERE EntityParticle.EntityDefinition.QualifiedApiName = 'Lift__c'

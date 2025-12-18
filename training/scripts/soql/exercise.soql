@@ -1,0 +1,2 @@
+select TimeSinceCreation_c__c, Id
+from Diet_entry__c

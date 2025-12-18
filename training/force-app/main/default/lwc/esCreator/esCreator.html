@@ -1,0 +1,38 @@
+<template>
+    <template lwc:if={esExercises}>
+        <template for:each={esExercises} for:item="esExercise">
+            <div key={esExercise.Lift2__c}>
+                <lightning-record-edit-form object-api-name={objectApiName} onsuccess={handleSuccess}>
+                    <lightning-messages></lightning-messages>
+                    <div class={esExercise.Progress__c}>
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col">
+                                <lightning-input-field field-name={liftTraining} value={recordId}
+                                    class="slds-hide"></lightning-input-field>
+                            </div>
+                            <div class="slds-col">
+                                <lightning-input-field field-name={liftField}
+                                    value={esExercise.Lift2__c}></lightning-input-field>
+                            </div>
+                            <div class="slds-col">
+                                <lightning-input-field field-name={liftWeight}
+                                    value={esExercise.Weight__c}></lightning-input-field>
+                            </div>
+                            <div class="slds-col">
+                                <lightning-input-field field-name={liftSets}
+                                    value={esExercise.Number_of_sets__c}></lightning-input-field>
+                            </div>
+                            <div class="slds-col">
+                                <lightning-input-field field-name={liftReps}
+                                    value={esExercise.Number_of_reps__c}></lightning-input-field>
+                            </div>
+                            <div class="slds-col slds-align-bottom">
+                                <lightning-button type="submit" variant="success" label="Save"></lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </lightning-record-edit-form>
+            </div>
+        </template>
+    </template>
+</template>

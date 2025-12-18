@@ -1,0 +1,34 @@
+:host {
+  --PERFECT: #20ff03;
+  --good:    #2bc2ec;
+  --low:     #e9eae7ae;
+  --zero:    #ff1010;
+}
+
+
+
+/* Default (desktop/tablet) */
+.card {
+  width: 50%;
+  /* or max-width: 500px; */
+}
+
+/* Mobile-first tweak */
+@media (max-width: 480px) {
+  .card {
+    width: 10%; /* smaller on mobile */
+  }
+}
+
+
+
+.two-tone {
+  /* Top 66.6667% = color A, Bottom 33.3333% = color B */
+  background: linear-gradient(
+    to bottom,
+    var(--PERFECT) 0%,
+    var(--PERFECT) 66.6667%,
+    var(--low) 66.6667%,
+    var(--low) 100%
+  );
+}
