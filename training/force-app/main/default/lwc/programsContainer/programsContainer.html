@@ -1,41 +1,37 @@
 <template>
-    <template for:each={tragetedMuscles} for:item="tragetedMuscle">
-        <lightning-button key={tragetedMuscle} variant="brand" label={tragetedMuscle} title="Show program form"
-            onclick={handleShowProgram}></lightning-button>
-    </template>
+    <lightning-record-edit-form object-api-name={objectApiName} onsuccess={handleSuccess}>
+        <lightning-messages></lightning-messages>
+        <div class={exercise.Progress__c}>
+            <div class="slds-grid slds-wrap slds-gutters">
+                <div class="slds-col">
+                    <lightning-input-field field-name={liftTraining} value={trainingId}
+                        class="slds-hide"></lightning-input-field>
+                </div>
+                <div class="slds-col">
+                    <lightning-input-field data-hide="lift" field-name={liftField}
+                        value={exercise.Lift2__c}></lightning-input-field>
+                </div>
+                <div class="slds-col">
+                    <lightning-input-field data-hide="weight" read-only="true" field-name={increasedWeight}
+                        value={exercise.Weight__c}></lightning-input-field>
+                </div>
+                <div class="slds-col">
+                    <lightning-input-field data-hide="sets" field-name={liftSets}
+                        value={exercise.Number_of_sets__c}></lightning-input-field>
+                </div>
+                <div class="slds-col">
+                    <lightning-input-field data-hide="weight" field-name={liftWeight}
+                        value={exercise.Weight__c}></lightning-input-field>
+                </div>
+                <div class="slds-col">
+                    <lightning-input-field data-hide="reps" field-name={liftReps}
+                        value={exercise.Number_of_reps__c}></lightning-input-field>
+                </div>
 
-    <lightning-button label="Hide program form" title="Hide program form" onclick={handleHide}></lightning-button>
-
-    <div class="slds-grid slds-gutters">
-        <div class="slds-col">
-            <lightning-input type="text" label="Enter some text"></lightning-input>
+                <div class="slds-col slds-align-bottom">
+                    <lightning-button type="submit" variant="success" label="Save"></lightning-button>
+                </div>
+            </div>
         </div>
-        <div class="slds-col slds-align-bottom">
-            <lightning-button label="Search" onclick={handleSearch}></lightning-button>
-        </div>
-    </div>
-
-    <div class="form-container">
-        <template if:true={isLoading}>
-            <lightning-spinner alternative-text="Loading program form..." size="medium"></lightning-spinner>
-        </template>
-        <template lwc:if={showProgramForm}>
-            <template lwc:if={exercises}>
-                <template for:each={exercises} for:item="exercise">
-                    <div key={exercise.Id}>
-                        <c-program-form training-id={recordId} exercise={exercise}
-                            hide-fields={selectedProgramHideFields}></c-program-form>
-                    </div>
-                </template>
-            </template>
-            <template lwc:if={searchExercises}>
-                <template for:each={searchExercises} for:item="searchExercise">
-                    <div key={searchExercise.Id}>
-                        <c-program-form training-id={recordId} exercise={searchExercise}
-                            hide-fields={selectedProgramHideFields} program={selectedProgramName}></c-program-form>
-                    </div>
-                </template>
-            </template>
-        </template>
-    </div>
+    </lightning-record-edit-form>
 </template>
